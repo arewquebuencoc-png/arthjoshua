@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 4th Monthsary ♡</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Georgia,'Times New Roman',serif;
+  background:linear-gradient(135deg,#dff4ff,#b8e3ff,#eaf8ff);
+  color:#183e65;
+  overflow-x:hidden;
+}
+:root{
+  --dark:#173e67;
+  --blue:#62aee9;
+  --light:#dff4ff;
+  --white:#f9fdff;
+}
+.floater{
+  position:fixed;
+  bottom:-40px;
+  color:#7bbce9;
+  opacity:.5;
+  pointer-events:none;
+  z-index:0;
+  animation:float 13s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0) rotate(0deg);opacity:0}
+  10%{opacity:.5}
+  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.star{
+  position:fixed;
+  width:3px;height:3px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 10px #fff;
+  animation:twinkle 3s infinite alternate;
+  z-index:0;
+}
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.5)}
+  to{opacity:1;transform:scale(1.5)}
+}
+.shooting{
+  position:fixed;
+  width:120px;height:2px;
+  background:linear-gradient(to right,transparent,#fff);
+  transform:rotate(-35deg);
+  animation:shoot 5s linear infinite;
+  opacity:0;
+  z-index:0;
+}
+@keyframes shoot{
+  0%{left:-20%;top:20%;opacity:0}
+  5%{opacity:1}
+  20%{left:110%;top:60%;opacity:0}
+  100%{left:110%;top:60%;opacity:0}
+}
+section{
+  position:relative;
+  z-index:1;
+  padding:80px 22px;
+  max-width:900px;
+  margin:auto;
+}
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.glow{
+  width:150px;height:150px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#bce7ff 45%,transparent 75%);
+  box-shadow:0 0 80px #83c9ff;
+  margin-bottom:25px;
+  animation:pulse 4s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+h1{
+  font-size:clamp(30px,6vw,55px);
+  margin-bottom:20px;
+  color:#174477;
+}
+h2{
+  font-size:30px;
+  text-align:center;
+  margin-bottom:30px;
+  color:#174477;
+}
+h3{
+  color:#276397;
+  margin-bottom:12px;
+}
+p{line-height:1.9}
+.hero p{
+  font-size:17px;
+  max-width:650px;
+}
+button{
+  border:none;
+  background:#428ecb;
+  color:white;
+  padding:15px 28px;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:16px;
+  margin-top:25px;
+  box-shadow:0 5px 20px #7ab9e5;
+  transition:.3s;
+}
+button:hover{transform:scale(1.05);background:#276da8}
+nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(220,242,255,.92);
+  backdrop-filter:blur(12px);
+  padding:15px;
+  text-align:center;
+  border-bottom:1px solid #b4ddf8;
+}
+nav a{
+  display:inline-block;
+  color:#24547e;
+  text-decoration:none;
+  margin:6px 10px;
+  font-size:14px;
+}
+.card{
+  background:rgba(255,255,255,.65);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:24px;
+  padding:30px;
+  margin:22px 0;
+  box-shadow:0 10px 35px rgba(58,124,174,.12);
+  backdrop-filter:blur(10px);
+}
+.letter{
+  line-height:2;
+  white-space:pre-line;
+  font-size:16px;
+}
+.timeline{
+  border-left:3px solid #77b9e8;
+  margin-left:15px;
+  padding-left:25px;
+}
+.timeline-item{
+  margin-bottom:35px;
+  position:relative;
+}
+.timeline-item:before{
+  content:"✿";
+  position:absolute;
+  left:-38px;
+  top:0;
+  color:#5199ce;
+  font-size:20px;
+}
+.tag{
+  text-align:center;
+  color:#5e98c5;
+  margin-bottom:10px;
+}
+.surprise{
+  text-align:center;
+  padding:35px;
+}
+.hidden{display:none}
+.footer{
+  text-align:center;
+  padding:50px 20px;
+  color:#527fa7;
+}
+.fade{
+  animation:fade .8s ease;
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:600px){
+  section{padding:60px 17px}
+  .card{padding:23px}
+  nav a{margin:5px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background effects -->
+<div class="shooting"></div>
+<div class="shooting" style="animation-delay:3s;top:40%"></div>
+
+<script>
+for(let i=0;i<35;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*4+"s";
+  document.body.appendChild(s);
+}
+
+const flowers=["✿","❀","❁","✾","❃","✽","♡"];
+for(let i=0;i<25;i++){
+  let f=document.createElement("div");
+  f.className="floater";
+  f.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left=Math.random()*100+"%";
+  f.style.fontSize=(15+Math.random()*25)+"px";
+  f.style.animationDelay=Math.random()*12+"s";
+  f.style.animationDuration=(8+Math.random()*12)+"s";
+  document.body.appendChild(f);
+}
+</script>
+
+<!-- OPENING -->
+<section class="hero" id="home">
+  <div class="glow"></div>
+  <p class="tag">✧ a little corner of the universe made for you ✧</p>
+
+  <h1>Happy 4th Monthsary ♡</h1>
+
+  <p>
+    Hii to my the only one babii, maldita, and my only one
+    I love very muchhh.
+  </p>
+
+  <button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+    Open My Letter ♡
+  </button>
+</section>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#letter">My Letter</a>
+  <a href="#journey">Our Journey</a>
+  <a href="#remember">Remember</a>
+  <a href="#promise">Promise</a>
+  <a href="#surprise">Surprise</a>
+</nav>
+
+<!-- LETTER -->
+<section id="letter">
+  <h2>My Letter to You ♡</h2>
+  <p class="tag">✧ everything I wanted to tell you ✧</p>
+
+  <div class="card letter">
+
+First of all baby, I am so happy that 4 months napo us🥹 , I'm so grateful that we've reached this long >.> and I'm so thankful to God that he sent you to mee so muchhh. well babyy I should start napo hehe you should read nalang.
+
+Well, another month down babyyy, another month ended with full of love and expressed feelings to each other biii. And this month is also full of misunderstanding po. I'm so thankful all of these moments with you that, as we stay together, i noticed that we've also grow together. babyy y' know since bag-o palang ang month, miss understanding dayun ang nahitabo sa atua dba. But y know babiiii gi fight nako na for us po. I didn't let that problem nga mo dako or mas mo Lala babyy. Everytime nga mag away ta, all I think is to lower my pride because I don't want to hurt you anymore, I don't want to create an argument because I know ma hurt dayun ikaw, and I won't let the misunderstanding nga mo take sa atua always babiii. Yes I understand nga as we grow older and living far away from each other isn't easyy po and I understand all of that. No choice man po kay nag meet us nga far away, but I'm so thankful padin kay unlike sa others super different region gyud. Then kita kay naa lang sa lower part sa Philippines dba.
+
+I want to say sorry sa mga misunderstanding this month and nag sigi ka ug cry tungod nako, sigi kag ka hurt because of me. Babyy I want to say that, wala man nako na gituyo bii:< sorry kaayo kay I know dili easyy ang masakitan. Usahay naa paka sa school, mag away dayun ta. I feel bad for that babiii specially maka affect na sa imuang mga activities po. And... Babyyy I want to tell you nga even daghan kaayo tag arguments, or usahay maka think ka nga maldita na kaayo ka sa akua, it doesn't meant to stop loving you po. For me, You're worth it than the universe babiiii. That's the reason nuon nga e love tkag taman, that is the one reason nga mo grow akong love sa imua. And babiii being maldita to me doesn't mean that so draining na po ha? Always remember that bisag unsa paka, I always loved youuu. No matter what your attitude is.
+
+Babyyy I want you to know that you are so special to my life po, you're the one that only I need in future po together with Lord and my parents babyyy. There are times nga ma feel nimo nga you're not enough? that's wrong po 🥺, sometimes I don't know how to express feelings lang babiii but Gina try gud nako akong best always and always just to make your feel enough, valued, and happy. You means a lot to mee and I hope you know that. You're thethe one I need, you're the one I want, and I want to the rest of my lifee. I Can't even imagine what is World anymore if wala ka sa akua. Besides problems, ikaw ang nag give sa akua ug happiness, but to be honest 3 man mo no, first si Lord, parents and lastly ikaw babyyyy🥺 everytime makita nako imong message, gaan kaayo akong heart po, specialy if Early morning babiii🥹 it can change my whole day mood po super.
+
+I want to say that ILOVEYOUUUUUUSOMUCHHHHH to the infinity and beyond, always be my maldita and dragon ever. Babyy sometimes you think pag mag make ta ug argument, kay ma tired ko sa imua, which is no po kay I am willing to understand youu, your situation and feeling po. You can think either nga nag grow ta diba? nag grow atong relationship and may far away from each other is the only reason why it is hard to us to give peace of mind and creates misunderstanding, but it's not the only reason to ruin our relationship babyy ha, always remember that po. You have an understanding bf but seloso nga lang ☹️ bitaw sometimes Naga Overthink gud ko heheh sorry love lang gyud taka 😐.
+
+Babyyy i want to say that enough naka sa akua bii, I will care for you til death , as long us I alive in this world, I will not stop loving you and treat you the same asas, at the start palang us. I loveyouuuuuuu so muchhh babiii I hope you know that po, I loveee the all sides of you. Bisan ug pasakitan pako nimo Dra love japon tka 😤 kay akua Raman ka. hehe first love tika ehh so I'll treat you better po.
+
+Last of this message babyy, I want to tell you that you're enough and enough naguud, you're worth it and not replaceable po. I love all the way you are. Always take care of your health babiii ha? don't pressure and stress yourself so much po. Remember always if naa kay problem, naa dako here always, just open up with me po, I'll be your listener ever. ILOVEYOUUUUU to the infinity babiiiii. I hope you read all of these po, gi write nako ni in my own hehe just to express all of my love and feelings for you.
+
+Only yourss, Asawaaaaaa
+
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <h2>Our Little Journey ♡</h2>
+  <p class="tag">✧ four months of us ✧</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item card">
+      <h3>♡ The Beginning</h3>
+      <p class="letter">
+Ahmm how it started? HAHAHAH well.... we've started at the day that we're so happy to each other and exited to talk and chika everyday hehe. like excited ko nga mo uli ka gikan sa school before kay mag chika dayun ka sa happenings po, like awhhh I miss it so muchhh🥺. But no worries babii kay busy naman ta each one of us po, I understand the small changes of us. It can't affect to our relationship bii. So ka na lang heheh.
+      </p>
+    </div>
+
+    <div class="timeline-item card">
+      <h3>♡ My Favorite Moment</h3>
+      <p class="letter">
+Fav moment nako with you kay everytime mag call ta🥹 na hear dayun nako imong voice and makita na dayun nako imong cute face po 🥹 and also the moments we share and express love to each other heheKana lang.
+      </p>
+    </div>
+
+    <div class="timeline-item card">
+      <h3>♡ What I Hope For Us</h3>
+      <p class="letter">
+I hope distance can't be the reason to ruin our relationship babiii, and I hope maabot nato ang future together kay included naka didtua 😝
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- REMEMBER -->
+<section id="remember">
+  <h2>Things I Want You to Remember ♡</h2>
+
+  <div class="card letter">
+All I want babii if you have problems, remember always nga naa rako biggest kakampi nimo,always listens to your side and willing to support youuu.
+  </div>
+
+  <div class="card letter">
+And if mag misunderstanding us, I want you also to remember that I always willing to lower my pride for youu hehe, and misunderstanding doesn't mean to lost my interest of us,it's a big no babyyy. it helps to grow more love nuon mweheheh even sakit.
+  </div>
+
+  <div class="card letter">
+Babii, if there are times when you doubt yourself, when you feel like you're not enough, when you question your worth, or when you feel like you're not doing things right, please remember that you don't have to be perfect to be someone worthy of love. You are allowed to make mistakes, to have bad days, to feel tired, and to have moments when you don't understand yourself. None of those things make you less of a wonderful person.
+
+I hope you never forget how much value you have, even on days when you can't see it yourself. You don't have to prove your worth to anyone, and you don't have to change everything about yourself just to be accepted. I hope you learn to be kinder to yourself, the same way you are kind to the people you love.
+
+And whenever you forget how wonderful you are, I hope this message reminds you that your worth isn't measured by your insecurities, your mistakes, or the things you think you lack. You are still growing, still learning, and still becoming the person you're meant to be. Please don't be too hard on yourself, babii. You deserve the same patience, understanding, and kindness that you give to others. Always remember that.
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section id="promise">
+  <h2>My Promise ♡</h2>
+  <p class="tag">✧ something I hope to do someday ✧</p>
+
+  <div class="card letter">
+I'll promise babiii nga in future, I'll visit you there,strong promise nako na for you hehe, that time I'll spend all of my time with your to fill the moment nga kayo ta each other so suliton nako nang time nga maka visit ko hehe.
+  </div>
+</section>
+
+<!-- SURPRISE -->
+<section id="surprise">
+  <h2>A Little Surprise ♡</h2>
+  <p class="tag">✧ there's one more thing ✧</p>
+
+  <div class="card surprise">
+    <p>There's a little message waiting for you...</p>
+    <button onclick="showSurprise()">Open My Surprise ♡</button>
+
+    <div id="hidden" class="hidden fade">
+      <div class="card letter" style="margin-top:30px;text-align:left">
+
+Even if the winds change their direction and the world around us becomes different, you will still be the one my heart searches for. We started this story from the very beginning, and I want us to keep writing it until the very last page. I want you to know that there is no one else occupying my heart but you. In every passing day and every quiet night, it is still you whom I find myself longing for.
+
+And somehow, even through a phone screen, whenever I get to see your eyes, it feels as though the whole world becomes a little brighter, as if everything suddenly makes sense again. You have a way of making my ordinary days feel special, and I hope I never lose the chance to remind you of how much you mean to me.
+
+I love you more than words could ever explain, more than these sentences could ever hold, and more than you could probably imagine. I hope, even on the days when you doubt it, you will never forget how deeply you are loved 🫶.
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  <p>Made with love ♡</p>
+  <p>Happy 4th Monthsary</p>
+  <p>✧ 4 months, and a little universe of memories ✧</p>
+</div>
+
+<script>
+function showSurprise(){
+  const box=document.getElementById("hidden");
+  box.style.display="block";
+  box.classList.add("fade");
+}
+</script>
+
+</body>
+</html>
